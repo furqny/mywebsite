@@ -155,7 +155,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 });
 
-if (document.getElementById('particles-js')) {
+// Particle background disabled (flat background instead).
+if (false && document.getElementById('particles-js')) {
     particlesJS("particles-js", {
         "particles": {
             "number": {
@@ -207,3 +208,22 @@ if (document.getElementById('particles-js')) {
     });
 }
 
+
+// Scroll reveal: fade/slide elements in once as they enter the viewport.
+(function () {
+    document.documentElement.classList.add('js');
+    const targets = document.querySelectorAll('.card, #about > *, #contact > *, #projects h2');
+    if (!('IntersectionObserver' in window)) {
+        targets.forEach(el => el.classList.add('in'));
+        return;
+    }
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('in');
+                io.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    targets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+})();
