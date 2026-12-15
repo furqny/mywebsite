@@ -227,3 +227,33 @@ if (false && document.getElementById('particles-js')) {
     }, { threshold: 0.12 });
     targets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
 })();
+
+// Copy email button in contact section
+document.querySelectorAll('.copy-email-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const email = btn.getAttribute('data-email');
+        if (!email) return;
+
+        const showCopied = () => {
+            const icon = btn.querySelector('i');
+            btn.classList.add('copied');
+            if (icon) icon.className = 'fa-solid fa-check';
+            setTimeout(() => {
+                btn.classList.remove('copied');
+                if (icon) icon.className = 'fa-regular fa-copy';
+            }, 1800);
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(showCopied).catch(() => {});
+        } else {
+            const input = document.createElement('input');
+            input.value = email;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            showCopied();
+        }
+    });
+});

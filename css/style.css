@@ -1801,3 +1801,49 @@ footer p {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* Selectable & copyable email contact card */
+.contact-item-email {
+  cursor: default;
+}
+.contact-item-email::after {
+  display: none;
+}
+.contact-mail-icon {
+  display: inline-flex;
+  text-decoration: none;
+  flex: 0 0 auto;
+}
+.contact-email-text {
+  user-select: text;
+  -webkit-user-select: text;
+  cursor: text;
+}
+.copy-email-btn {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  padding: 0.4rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+.copy-email-btn i {
+  width: auto;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  font-size: 1rem;
+  color: inherit;
+  background: none !important;
+}
+.copy-email-btn:hover,
+.copy-email-btn.copied {
+  color: var(--accent);
+}
